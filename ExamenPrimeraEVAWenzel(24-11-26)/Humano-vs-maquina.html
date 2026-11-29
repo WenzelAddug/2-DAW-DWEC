@@ -1,0 +1,51 @@
+<!DOCTYPE HTML>
+<HTML>
+<HEAD>
+<TITLE>PRIMER EJERCICIO</TITLE>
+<script type="text/javascript">
+window.onload = function() {
+    let referencia = document.humano.referencia;
+    let cliente = document.humano.cliente;
+
+    // a) generar 8 numeros entre 65 y 122 sin contar del 91 al 96
+    let numeros = [];
+    while (numeros.length < 8) {
+        let numero = Math.floor(Math.random() * (122 - 65 + 1) + 65);
+        if (numero < 91 || numero > 96) {
+            numeros.push(numero);
+        }
+    }
+
+    // b) pasar cada numero a su caracter ASCII
+    let cadena = "";
+    for (let i = 0; i < numeros.length; i++) {
+        cadena += String.fromCharCode(numeros[i]);
+    }
+    referencia.value = cadena;
+
+    // c) foco en cliente y comprobar al pulsar Enter
+    cliente.focus();
+
+    cliente.onkeydown = function(e) {
+        if (e.key == "Enter") {
+            if (cliente.value == referencia.value) {
+                alert("Correcto, puede acceder a la aplicación");
+            } else {
+                alert("Los caracteres no coinciden, no puede acceder");
+            }
+        }
+    };
+};
+</script>
+</HEAD>
+<BODY>
+<FORM name="humano">
+<center><p>Se trata de diseñar un pequeño formulario que detecte</p>
+<p>en el lado del cliente la presencia o no de una máquina</p>
+<input type="text" name="referencia" align="center" style="font-size:100%;text-align:center;font-family:fantasy;">
+<h3 align="center">Introduzca en la siguiente caja los caracteres de la caja superior</h3>
+<input type="text" name="cliente" style="font-size:100%;text-align:center;" autofocus><br><br>
+</center>
+</form>
+</body>
+</html>

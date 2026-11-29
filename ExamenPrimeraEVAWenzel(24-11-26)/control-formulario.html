@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html><head><title>Controlando elementos de un formulario</title><meta charset="utf-8">
+<style type="text/css"> body {margin-left:30px; font-family: sans-serif;} h4 {margin:0;} div {float:left;}
+.estiloForm, #encuadraImagen, #datos {background-color: #f3f3f3; border: solid 2px black; margin-left:10px; width:300px; }
+.estiloForm { width: 330px; padding:10px;} #datos {margin-top: 20px; height:226px; padding:10px;}
+#encuadraImagen {width:100px; height:100px;   text-align:center;}
+.estiloForm label {display: block; width: 120px; float: left; text-align:right; margin-bottom: 35px; padding-right: 20px;}
+br {clear: left;} input[type="submit"], input[type="reset"] {margin:25px 5px 10px 5px;}
+</style>
+<script type="text/javascript">
+window.onload = function() {
+    let formulario = document.formularioContacto;
+    let tratamiento = formulario.tratamiento;
+    let ciudad = formulario.elements[5];
+    let enviar = formulario.elements[8];
+    let rostro = document.getElementById("rostro");
+    let datos = document.getElementById("datosfinales");
+
+    // imagen de Pedro o de Vilma segun el tratamiento
+    for (let i = 0; i < tratamiento.length; i++) {
+        tratamiento[i].onclick = function() {
+            if (this.value == "Sr.") {
+                rostro.src = "sr.jpg";
+            } else {
+                rostro.src = "sra.jpg";
+            }
+        };
+    }
+
+    enviar.onclick = function() {
+        let nombre = formulario.nombre.value.trim();
+        let apellidos = formulario.apellidos.value.trim();
+        let direccion = formulario.direccion1.value.trim();
+        let libros = formulario.Libros;
+        let peliculas = formulario.Peliculas;
+
+        // comprobar que esta todo relleno
+        let elegido = false;
+        for (let i = 0; i < tratamiento.length; i++) {
+            if (tratamiento[i].checked) {
+                elegido = true;
+            }
+        }
+
+        if (!elegido) {
+            alert("Elija un tratamiento");
+        } else if (nombre == "" || apellidos == "" || direccion == "") {
+            alert("Rellene nombre, apellidos y direccion");
+        } else if (ciudad.selectedIndex == 0) {
+            alert("Elija una ciudad");
+        } else if (!libros.checked && !peliculas.checked) {
+            alert("Elija al menos una preferencia");
+        } else {
+            // mostrar los datos con tabulaciones
+            let texto = "Nombre:\t\t" + nombre + "\n";
+            texto += "Apellidos:\t" + apellidos + "\n";
+            texto += "Direccion:\t" + direccion + "\n";
+            texto += "Ciudad:\t\t" + ciudad.options[ciudad.selectedIndex].value + "\n";
+            texto += "Preferencias:\t";
+            if (libros.checked && peliculas.checked) {
+                texto += libros.value + "\n\t\t" + peliculas.value;
+            } else if (libros.checked) {
+                texto += libros.value;
+            } else {
+                texto += peliculas.value;
+            }
+            datos.value = texto;
+        }
+    };
+};
+</script>
+
+</head>
+<body><h2>Controlando Elementos</h2><h3>Examen JavaScript</h3>
+    <div class="estiloForm">
+    <form name ="formularioContacto">
+        <label>Tratamiento</label>
+        <input type="radio" name="tratamiento" value="Sr."/>Sr.
+        <input type="radio" name="tratamiento" value="Sra."/>Sra.<br/>
+        <label>Nombre</label><input id="nombre" name="nombre" type="text"/><br/>
+        <label>Apellidos</label><input id="apellidos" name="apellidos" type="text"/><br/>
+        <label>Direccion</label><input id="direccion1" name="direccion1" type="text"/><br/>
+        <label>Ciudad</label><select>
+            <option value="">Elija opcion</option>
+            <option value="Madrid">Madrid (ES)</option>
+            <option value="Berlin">Berlin (D)</option>
+            <option value="Paris">Paris (F)</option>
+        </select><br/>
+        <label>Preferencias</label><input name="Libros" id ='libros' type="checkbox" value='Libros'/>Libros
+        <input name="Peliculas"  id='peliculas' type="checkbox" value='Peliculas'/>Peliculas
+        <input type="button" value="Enviar"/> <input type="reset" value="Cancelar"/>
+    </div>
+    <div style="float:left;">
+    <div id="encuadraImagen"><img id='rostro' src='' alt="?"></div><br/>
+    <div id="datos" style="float:left;"><h4> Datos introducidos: </h4><textarea id='datosfinales' cols='35' rows='12'></textarea></div>
+    </form>
+    </div>
+</body>
+</html>

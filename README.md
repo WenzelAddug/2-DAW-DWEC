@@ -14,6 +14,7 @@ Todo está hecho con HTML y JavaScript sin librerías, con el script dentro de c
 | [EjerciciosBateria](./EjerciciosBateria) | Batería de ejercicios de cadenas, arrays y números aleatorios |
 | [Ejercicios Arrays, Set y Map](./Ejercicios%20Arrays,%20Set%20y%20Map) | Batería de ejercicios de String, Arrays, Set y Map |
 | [Ejercicios con Cruzado(en clase)](./Ejercicios%20con%20Cruzado(en%20clase)) | Ejercicios hechos en clase: formularios, condicionales y bucles |
+| [ExamenPrimeraEVAWenzel(24-11-26)](./ExamenPrimeraEVAWenzel(24-11-26)) | Examen de la 1ª evaluación: control de formulario y Captcha |
 
 Cada carpeta tiene su propio README con el detalle de los ejercicios.
 
