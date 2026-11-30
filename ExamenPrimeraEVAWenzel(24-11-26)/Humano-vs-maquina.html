@@ -26,13 +26,11 @@ window.onload = function() {
     // c) foco en cliente y comprobar al pulsar Enter
     cliente.focus();
 
-    cliente.onkeydown = function(e) {
-        if (e.key == "Enter") {
-            if (cliente.value == referencia.value) {
-                alert("Correcto, puede acceder a la aplicación");
-            } else {
-                alert("Los caracteres no coinciden, no puede acceder");
-            }
+    cliente.onchange = function() {
+        if (cliente.value == referencia.value) {
+            alert("Correcto, puede acceder a la aplicación");
+        } else {
+            alert("Los caracteres no coinciden, no puede acceder");
         }
     };
 };
