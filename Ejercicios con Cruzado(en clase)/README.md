@@ -4,6 +4,9 @@ Ejercicios hechos en clase. Son formularios pequeños para practicar lo básico 
 
 ## Ejercicios
 
+Todos los ejercicios están en la carpeta `1ºEVA`.
+
+
 | Archivo | Qué hace | Qué se practica |
 | --- | --- | --- |
 | `Formulario Colores.html` | Muestra una lista de colores en un `textarea` | Arrays y bucle `for` |
@@ -26,4 +29,4 @@ Ejercicios hechos en clase. Son formularios pequeños para practicar lo básico 
 
 ## Cómo probarlo
 
-Abre cualquiera de los archivos `.html` en el navegador.
+Abre cualquiera de los archivos `.html` de la carpeta `1ºEVA` en el navegador.
