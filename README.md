@@ -6,6 +6,8 @@ Todo está hecho con HTML y JavaScript sin librerías, con el script dentro de c
 
 ## Contenido
 
+### 1ª evaluación
+
 | Carpeta | Qué hay |
 | --- | --- |
 | [Calculadora](./1%C2%BAEVA/Calculadora) | Calculadora con botones y teclado |
@@ -16,7 +18,13 @@ Todo está hecho con HTML y JavaScript sin librerías, con el script dentro de c
 | [Ejercicios con Cruzado(en clase)](./1%C2%BAEVA/Ejercicios%20con%20Cruzado(en%20clase)) | Ejercicios hechos en clase: formularios, condicionales y bucles |
 | [ExamenPrimeraEVAWenzel(24-11-26)](./1%C2%BAEVA/ExamenPrimeraEVAWenzel(24-11-26)) | Examen de la 1ª evaluación: control de formulario y Captcha |
 
-Todas estas carpetas están dentro de `1ºEVA`. Cada carpeta tiene su propio README con el detalle de los ejercicios.
+### 2ª evaluación
+
+| Carpeta | Qué hay |
+| --- | --- |
+| [Ejercicios en Clase](./2%C2%BAEVA/Ejercicios%20en%20Clase) | Ejercicios hechos en clase: biblioteca con clases y función constructora |
+
+Las carpetas de la 1ª evaluación están dentro de `1ºEVA` y las de la 2ª dentro de `2ºEVA`. Cada carpeta tiene su propio README con el detalle de los ejercicios.
 
 ## Cómo probarlo
 
