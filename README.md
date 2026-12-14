@@ -23,6 +23,7 @@ Todo está hecho con HTML y JavaScript sin librerías, con el script dentro de c
 | Carpeta | Qué hay |
 | --- | --- |
 | [Ejercicios en Clase](./2%C2%BAEVA/Ejercicios%20en%20Clase) | Ejercicios hechos en clase: biblioteca con clases y función constructora |
+| [UT6.1 BOM](./2%C2%BAEVA/UT6.1%20BOM) | Ejemplos del BOM: `window`, `navigator`, `location` e `history` |
 
 Las carpetas de la 1ª evaluación están dentro de `1ºEVA` y las de la 2ª dentro de `2ºEVA`. Cada carpeta tiene su propio README con el detalle de los ejercicios.
 
