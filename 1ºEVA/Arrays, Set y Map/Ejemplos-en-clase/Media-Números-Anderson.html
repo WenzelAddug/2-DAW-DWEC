@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>media Numeros</title>
+  </head>
+  <body style="background: linear-gradient(135deg, #1ca101, #8bad34, #1ca101);">
+    <h1>dime numeros sin parar y te digo la media</h1>
+    <h2>paramos cuando digas cero</h2>
+    numeros: <input type="text" id="numeros" /><br />
+    <input
+      type="button"
+      id="añadir"
+      value="añadir numeros"
+      onclick="guarda()"
+    /><br /><br />
+    <input type="text" id="media" style="width: 300px;" />
+
+    <script type="text/javascript">
+      let numeros = [];
+      let media = 0;
+      let suma = 0;
+      function guarda() {
+        let num = document.getElementsByTagName("input")[0].value;
+        //quito todos los espacios y compruebo que no este mandando una cadena vacia
+        if (num.trim() === "") {
+          document.getElementById("media").value =
+            "tienes que escribir un numero";
+            //pregunto si no es un numero
+        } else if (isNaN(num)) {
+          document.getElementById("media").value = "no es un numero mi rey";
+        }else if (num != 0) {
+            // añado los valores al array
+          numeros.push(Number(num));
+        } else if (num == 0) {
+            if(numeros.length == 0){
+                numeros = [];
+                document.getElementById("media").value = "no has introducido ningun valor";
+                return;
+            }
+          for (const num of numeros) {
+            suma += num;
+          }
+          media = suma / numeros.length;
+          document.getElementById("media").value =
+            "la media de los numeros es: " + media;
+            console.log(media);
+        }
+        document.getElementsByTagName("input")[0].value = "";
+      }
+    </script>
+  </body>
+</html>
